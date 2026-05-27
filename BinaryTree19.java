@@ -178,5 +178,66 @@ public class BinaryTree19 {
         }
     }
 }
+    // method addRekursif
+public void addRekursif(Mahasiswa19 mahasiswa) {
+    root = addRekursif(root, mahasiswa);
+}
+
+private Node19 addRekursif(Node19 current, Mahasiswa19 mahasiswa) {
+    if (current == null) {
+        return new Node19(mahasiswa);
+    }
+    if (mahasiswa.ipk < current.mahasiswa.ipk) {
+        current.left = addRekursif(current.left, mahasiswa);
+
+    } else if (mahasiswa.ipk > current.mahasiswa.ipk) {
+        current.right = addRekursif(current.right, mahasiswa);
+    }
+    return current;
+}
+
+// method cariMinIPK
+public void cariMinIPK() {
+    if (isEmpty()) {
+        System.out.println("Tree kosong");
+        return;
+    }
+    Node19 current = root;
+
+    while (current.left != null) {
+        current = current.left;
+    }
+    System.out.println("Mahasiswa dengan IPK terkecil:");
+    current.mahasiswa.tampilInformasi();
+}
+
+// method cariMaxIPK
+public void cariMaxIPK() {
+    if (isEmpty()) {
+        System.out.println("Tree kosong");
+        return;
+    }
+    Node19 current = root;
+
+    while (current.right != null) {
+        current = current.right;
+    }
+    System.out.println("Mahasiswa dengan IPK terbesar:");
+    current.mahasiswa.tampilInformasi();
+}
+
+// method tampilMahasiswaIPKdiAtas
+public void tampilMahasiswaIPKdiAtas(double ipkBatas) {
+    tampilMahasiswaIPKdiAtas(root, ipkBatas);
+}
+private void tampilMahasiswaIPKdiAtas(Node19 node, double ipkBatas) {
+    if (node != null) {
+        tampilMahasiswaIPKdiAtas(node.left, ipkBatas);
+        if (node.mahasiswa.ipk > ipkBatas) {
+            node.mahasiswa.tampilInformasi();
+        }
+        tampilMahasiswaIPKdiAtas(node.right, ipkBatas);
+        }
+    }
 }
     

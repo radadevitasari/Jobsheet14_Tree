@@ -11,12 +11,31 @@ public class BinaryTreeArray19 {
         this.idxLast = idxLast;
     }
 
-    void traverseInOrder(int idxStart) {
+        void traverseInOrder(int idxStart) {
         if (idxStart <= idxLast) {
             if (dataMahasiswa[idxStart] != null) {
                 traverseInOrder(2 * idxStart + 1);
                 dataMahasiswa[idxStart].tampilInformasi();
                 traverseInOrder(2 * idxStart + 2);
+            }
+        }
+    }
+
+    // method add
+    void add(Mahasiswa19 data) {
+        if (idxLast < dataMahasiswa.length - 1) {
+            idxLast++;
+            dataMahasiswa[idxLast] = data;
+        }
+    }
+
+    // method preorder
+    void traversePreOrder(int idxStart) {
+        if (idxStart <= idxLast) {
+            if (dataMahasiswa[idxStart] != null) {
+                dataMahasiswa[idxStart].tampilInformasi();
+                traversePreOrder(2 * idxStart + 1);
+                traversePreOrder(2 * idxStart + 2);
             }
         }
     }
